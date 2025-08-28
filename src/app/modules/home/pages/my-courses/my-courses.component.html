@@ -1,0 +1,41 @@
+<div class="container" style="max-width: 1520px;">
+    <div class="row mt-4" *ngIf="this.show == true">
+        <div class="col-md-12 space">
+            <label class="title">Mis materias registradas</label>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-12 space"></div>
+            <div class="col-md-12">
+                <div class="col-md-12 space"></div>
+                <app-generic-table [columns]="columns" [table]="table" [filter]="filter" [options]="options"
+                    (selected)="selectedCourse($event)"></app-generic-table>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="this.dataTable != null">
+        <div class="col-md-12 space">
+            <label class="title">Otros usuarios de la materia: {{this.titleStudents}}</label>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-12 space"></div>
+            <div class="col-md-12">
+                <div class="col-md-12 space"></div>
+                <app-generic-table [columns]="columnsStudents" [options]="optionsStudents" [dataTable]="this.dataTable"
+                    [table]="'nada'" (selected)="selectedUsere($event)"></app-generic-table>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4" *ngIf="this.dataTableUser != null">
+        <div class="col-md-12 space">
+            <label class="title">Estudiante: {{this.nameUserSelected}}</label>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-12 space"></div>
+            <div class="col-md-12">
+                <div class="col-md-12 space"></div>
+                <app-generic-table [columns]="columns" [options]="null" [dataTable]="this.dataTableUser"
+                    [table]="table"></app-generic-table>
+            </div>
+        </div>
+    </div>
+</div>

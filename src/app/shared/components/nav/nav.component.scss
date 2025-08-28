@@ -1,0 +1,150 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  background: linear-gradient(to bottom, #fdfbfb, #ebedee, #dbeafe); /* 🎨 degradado pastel */
+  padding: 0 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c2c54;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logo h2 i {
+  color: #ff4d4d;
+  font-size: 22px;
+}
+
+/* Menu */
+.header-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-menu ul li a,
+.header-menu ul li button.item-red {
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #444;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* underline hover effect */
+.header-menu ul li a:not(.item-red)::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #ff4d4d;
+  transition: width 0.3s ease;
+}
+.header-menu ul li a:hover::after,
+.header-menu ul li a.menu-active::after {
+  width: 100%;
+}
+
+.header-menu ul li a.item-red,
+.header-menu ul li button.item-red {
+  background-color: #ff4d4d;
+  color: #fff;
+  font-weight: 600;
+}
+
+.header-menu ul li a.item-red:hover,
+.header-menu ul li button.item-red:hover {
+  background-color: #d13c3c;
+}
+
+/* 🔴 Logout button estilo */
+.logout-btn {
+  background-color: #ff4d4d;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #d13c3c;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #2c2c54;
+  margin-left: 10px;
+}
+
+/* Responsive */
+.responsive-menu {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1024px) {
+  .responsive-menu {
+    display: block;
+  }
+
+  .header-menu ul {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 220px;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .responsive-active-sub-menu {
+    display: flex !important;
+  }
+
+  .header-menu ul li {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .header-menu ul li a,
+  .header-menu ul li button.item-red,
+  .header-menu ul li .logout-btn {
+    width: 100%;
+    text-align: left;
+  }
+}

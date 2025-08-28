@@ -1,0 +1,49 @@
+.subject-list {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+}
+
+.subject-list-header,
+.subject-list-item {
+    display: grid;
+    grid-template-columns: 3fr 2fr 1fr 2fr;
+    padding: 15px 20px;
+    align-items: center;
+}
+
+.subject-list-header {
+    background-color: #4f435c;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.subject-list-item {
+    border-top: 1px solid #eee;
+    font-size: 15px;
+}
+
+.subject-list-item:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.btn-inscribir {
+    background-color: #4f435c;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.btn-inscribir:hover {
+    background-color: #372e3f;
+}

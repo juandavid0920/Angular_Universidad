@@ -1,0 +1,25 @@
+<div class="header">
+  <div class="logo">
+    <h2><i class="fa fa-bolt"></i> UNIVERSITY JUAN-DA</h2>
+  </div>
+
+  <div class="header-menu">
+    <div class="responsive-menu"><i class="fa fa-bars"></i></div>
+    <ul class="responsive-sub-menu">
+      <li><a href="/" class="menu-active">Inicio <i class="fa fa-home"></i></a></li>
+      <li *ngIf="this.accountService.userData != null"><a href="/courses">Inscribir materias</a></li>
+      <li *ngIf="this.accountService.userData != null"><a href="/my-courses">Mis materias</a></li>
+      <li *ngIf="!this.accountService.userData"><a href="account/login" class="item-red">Ingresar</a></li>
+      <li *ngIf="!this.accountService.userData"><a href="account/register" class="item-red">Registrar</a></li>
+      <li *ngIf="this.accountService.userData != null">
+        <button (click)="this.CloseSesion();" class="logout-btn" title="Cerrar sesión">
+          <i class="fa fa-power-off"></i>
+        </button>
+      </li>
+
+      <li *ngIf="this.accountService.userData">
+        <span class="user-name">{{this.accountService.userData.names}} {{this.accountService.userData.lastName}}</span>
+      </li>
+    </ul>
+  </div>
+</div>

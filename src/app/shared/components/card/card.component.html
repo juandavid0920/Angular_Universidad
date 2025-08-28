@@ -1,0 +1,15 @@
+<div class="subject-list">
+    <div class="subject-list-header">
+        <span>Materia</span>
+        <span>Docente</span>
+        <span>Créditos</span>
+        <span>Acción</span>
+    </div>
+
+    <div class="subject-list-item" *ngFor="let item of items">
+        <span>{{ item.name }}</span>
+        <span>{{ item.teacherCourses[0].user.name }} {{ item.teacherCourses[0].user.lastName }}</span>
+        <span>{{ item.totalCredits }}</span>
+        <button (click)="registerCourse(item)" class="btn-inscribir">Inscribir materia</button>
+    </div>
+</div>
